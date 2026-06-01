@@ -25,7 +25,7 @@ MRuby::Gem::Specification.new('mruby-yaml') do |spec|
 
     FileUtils.mkdir_p build_dir
 
-    if ! File.exists? yaml_dir
+    if ! File.exist? yaml_dir
       Dir.chdir(build_dir) do
         e = {}
         tar_zxf = (RUBY_PLATFORM.match(/solaris/) ? 'gzip -d | tar xf -' : 'tar zxf -')
@@ -34,7 +34,7 @@ MRuby::Gem::Specification.new('mruby-yaml') do |spec|
       end
     end
 
-    if ! File.exists? "#{yaml_dir}/build/lib/libyaml.a"
+    if ! File.exist? "#{yaml_dir}/build/lib/libyaml.a"
       Dir.chdir yaml_dir do
         e = {
           'CC' => "#{spec.build.cc.command} #{spec.build.cc.flags.join(' ')}",
